@@ -1,0 +1,21 @@
+image:
+  repository: ghcr.io/faveteamz/workload-governor
+  tag: "staging"
+
+resources:
+  requests:
+    cpu: "200m"
+    memory: "256Mi"
+
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  hosts:
+    - host: workload-governor.staging.example.com
+      paths:
+        - path: /
+          pathType: Prefix

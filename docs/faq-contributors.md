@@ -218,3 +218,51 @@ If an issue that you were assigned to now shows as "open" again, one of the foll
 - Read the full [Contributor Guide](contributor-guide.md) for a step-by-step CLI walkthrough.
 - Check the [Error Reference](error-reference.md) for technical details on each error code.
 - Ask in the `#contributors` channel in the community Discord.
+
+## My application is missing or has not become an assignment
+
+Use this checklist before reporting a delayed assignment:
+
+1. **Confirm the organization and issue.** Check that the selected organization
+   is the one where you applied and record its organization ID and issue ID.
+   An application is your request to work; it is not an assignment. Only a
+   maintainer's successful assignment action creates an active assignment.
+2. **Confirm the network.** Check the network selected in your wallet and that
+   it matches the deployment you are using. A transaction on another network
+   will not update this deployment's state.
+3. **Check transaction status.** If you submitted a transaction, inspect its
+   wallet or explorer status. A pending transaction has not yet confirmed; a
+   failed transaction did not create the application. Do not submit it again
+   until the original transaction's status is known.
+4. **Allow for indexing.** After ledger confirmation, the indexer and dashboard
+   may update later. Refresh once, then compare the confirmed transaction with
+   the application status using the read-only checks in the
+   [contributor guide](contributor-guide.md#8-checking-application-status).
+   For indexer delays, follow the
+   [incident response runbook](runbooks/incident-response.md) for general
+   escalation guidance, or contact a maintainer with the redacted report below.
+5. **Contact a maintainer** if the confirmed transaction and read-only
+   application check disagree, the issue was assigned but no assignment is
+   visible after indexing, or the transaction remains unresolved beyond the
+   expected network confirmation window. Include the organization, network,
+   issue, transaction status and approximate time. Never include credentials.
+
+### Redacted delayed-assignment report
+
+```text
+Organization name or public organization ID:
+Issue ID:
+Network (for example, testnet):
+Transaction status (pending, confirmed, failed, or not submitted):
+Public transaction hash, if available:
+Approximate submission time and timezone:
+What the dashboard currently shows:
+Read-only checks performed and their results:
+Browser/client version and relevant error text (redacted):
+```
+
+Do not attach a private key, seed phrase, access token, bearer token, cookie,
+or an unredacted configuration file. See
+[withdrawing an application](#3-how-do-i-withdraw-an-application-to-free-up-a-slot),
+[application expiry](#4-why-do-applications-expire), and the
+[error reference](error-reference.md) for related troubleshooting.

@@ -187,6 +187,77 @@ The contract and contributor UI follow accessibility best practices throughout:
 - Keep error codes stable for backward compatibility
 - Continue periodic audits as new UI flows are added
 
+## Manual interface review record
+
+Copy this record when reviewing an interactive component. Record what was
+actually observed; do not mark an item as passed without checking it.
+
+```text
+Component and version/commit:
+Reviewer and date:
+Browser, operating system, assistive technology (if used):
+
+Keyboard review
+- Steps:
+- Expected focus order and visible focus:
+- Observed focus order and visible focus:
+- Unresolved issues:
+
+Viewport and zoom review
+- Viewport width (record narrow-width observations separately):
+- Zoom level:
+- Expected reflow and content visibility:
+- Observed reflow and content visibility:
+- Unresolved issues:
+
+Assistive technology review
+- Technology and settings:
+- Expected accessible name, role, state, and status announcements:
+- Observed behavior:
+- Unresolved issues:
+
+Evidence links or notes (exclude personal data and credentials):
+```
+
+### Fictional example: issue-card Apply button
+
+> **Example only; these are illustrative observations, not a report of a
+> completed audit.**
+
+```text
+Component and version/commit: IssueCard Apply action, example build `abc123`
+Reviewer and date: Example reviewer, 2026-01-15
+Browser, operating system, assistive technology (if used): Example browser on
+  desktop OS; keyboard only; screen reader not evaluated
+
+Keyboard review
+- Steps: Tab from the card heading through its links and Apply button.
+- Expected focus order and visible focus: Links precede the action; every
+  focused control has a visible outline.
+- Observed focus order and visible focus: Example observation: expected order
+  and outline were present.
+- Unresolved issues: Screen-reader announcement remains unverified.
+
+Viewport and zoom review
+- Viewport width: 320 CSS pixels
+- Zoom level: 200%
+- Expected reflow and content visibility: Card content reflows without
+  horizontal scrolling and the action remains reachable.
+- Observed reflow and content visibility: Example observation: text wrapped;
+  action remained visible.
+- Unresolved issues: None recorded in this fictional example.
+
+Assistive technology review
+- Technology and settings: Not evaluated in this fictional example.
+- Expected accessible name, role, state, and status announcements: Apply
+  action should have a name that identifies the issue.
+- Observed behavior: Not evaluated.
+- Unresolved issues: Complete a screen-reader review before treating this as
+  evidence of conformance.
+
+Evidence links or notes (exclude personal data and credentials): Example only.
+```
+
 ## Auditor Certification
 
 - **Audit Type**: Comprehensive Code Review + Documentation Audit

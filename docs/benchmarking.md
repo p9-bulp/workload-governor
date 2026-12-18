@@ -89,6 +89,36 @@ reference CPU instruction costs for each benchmark:
 CI reads this file and fails if any measured value exceeds the baseline by more
 than 10%.
 
+### Provenance and review
+
+The benchmark producer is the `bench_` module in `src/test.rs`. The
+`Benchmark Regression` workflow runs those cases on `ubuntu-latest`, captures
+their `cpu_insns` output, and passes it to `scripts/check-benchmarks.js`. That
+script compares each measured value with the matching entry in
+`benchmarks-baseline.json`. The committed baseline records the reference runner
+and Soroban SDK version in its `_comment` field; it does not record an exact
+runner image revision or a per-run machine fingerprint.
+
+`cpu_insns` is a count of CPU instructions measured by the Soroban native test
+host. It is not elapsed time, ledger count, or a direct measurement of deployed
+WASM instructions. Treat comparisons as meaningful only when the benchmark
+case, SDK/toolchain, and runner environment are comparable.
+
+For example, if `bench_apply_for_issue` moves from 2,050,000 to 2,173,000
+`cpu_insns`, the relative change is:
+
+```text
+(2,173,000 - 2,050,000) / 2,050,000 × 100 = 6%
+```
+
+Before proposing a baseline update, record the benchmark case and units, base
+and proposed values, relative change, runner/toolchain details, and whether the
+operation or fixture changed. Reviewers should confirm that the comparison is
+like-for-like, inspect the code change that explains the difference, and state
+why accepting the new cost is justified. A changed compiler, SDK, runner image,
+benchmark definition, or fixture can make a comparison incomparable; explain
+that difference rather than presenting it as a performance regression or gain.
+
 ## Updating the Baseline Intentionally
 
 When a change *knowingly* increases instruction cost — for example because a new
